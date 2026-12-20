@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__company__find_contacts",
+      "mcp__company__get_contact",
+      "mcp__company__find_orders",
+      "mcp__company__get_order",
+      "mcp__company__check_stock",
+      "mcp__company__unpaid_invoices",
+      "mcp__company__suggested_changes"
+    ],
+    "ask": [
+      "mcp__company__suggest_contact_update",
+      "mcp__company__suggest_new_contact",
+      "mcp__company__suggest_note",
+      "mcp__company__suggest_email_draft"
+    ],
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)"]
+  }
+}

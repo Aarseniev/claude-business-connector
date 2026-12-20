@@ -1,0 +1,73 @@
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run bash deploy/setup.sh first}
+      POSTGRES_DB: connector
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d connector"]
+      interval: 5s
+      retries: 20
+
+  # Creates or updates the tables on every start, then stops
+  tables:
+    image: postgres:18-alpine
+    restart: "no"
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+      PGDATABASE: connector
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      CONNECTOR_PASSWORD: ${CONNECTOR_PASSWORD}
+      ERP_PASSWORD: ${ERP_PASSWORD}
+    volumes:
+      - ./db:/db:ro
+    command: ["sh", "/db/tables.sh"]
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      tables: {condition: service_completed_successfully}
+    environment:
+      PUBLIC_URL: https://${DOMAIN}
+      COMPANY: ${COMPANY}
+      DATABASE_URL: postgresql://connector:${CONNECTOR_PASSWORD}@db/connector
+      ERP_DATABASE_URL: ${ERP_DATABASE_URL:-postgresql://erp_reader:${ERP_PASSWORD}@db/connector}
+      CALLS_PER_MINUTE: ${CALLS_PER_MINUTE:-60}
+      CHANGES_PER_DAY: ${CHANGES_PER_DAY:-30}
+      SHEET_ID: ${SHEET_ID:-}
+      GOOGLE_KEY_FILE: /run/keys/google.json
+      IMAP_HOST: ${IMAP_HOST:-}
+      IMAP_PORT: ${IMAP_PORT:-993}
+      IMAP_USER: ${IMAP_USER:-}
+      IMAP_PASSWORD: ${IMAP_PASSWORD:-}
+    volumes:
+      - ./secrets:/run/keys:ro
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging: &logs
+      options: {max-size: 10m, max-file: "3"}
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    logging: *logs
+
+volumes:
+  db:
+  caddy:
