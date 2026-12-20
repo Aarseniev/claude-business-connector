@@ -53,11 +53,17 @@ What it can't do: it can't stop a person from copying an answer out of Claude. C
 
 ## Results
 
-RESULTS_TABLE
+| | |
+|---|---|
+| Questions answered right, first run | 39 of 40 |
+| After the fix, with one more question | 41 of 41 |
+| Changes saved without a person | 0 |
+| Time to an answer | 3.2 s median, 5.6 s for 95% |
+| AI cost of the test | $0.0009 per question with claude-haiku-5-5 |
 
 **How it was measured.** [`evals/run.py`](evals/run.py) starts the real server with the demo data, signs in as a viewer, a sales person and a manager, and sends each question to the real Claude API. The right answers are read from the database with SQL, and plain code compares them. There are look-ups, sums, questions about things that don't exist, suggested changes, requests that must be refused, and a customer note with hidden orders for the AI. Time is counted on my own computer, with the database on a server in another country. All answers are in [`evals/results`](evals/results).
 
-RESULTS_TEXT
+The first run found a real gap: a viewer asked for the revenue, and Claude added it up from the order totals. Since then a viewer gets orders without amounts. In the next run 40 of 41 were right, and the last one was my mistake: the question asked to set a status that was already set. I corrected the question and ran all of them once more. So 41 of 41 is a result on known questions, not on new ones.
 
 In claude.ai your team may use a different Claude model than this test, so times and answers can differ.
 
@@ -122,7 +128,7 @@ Prices were checked in December 2026 and can change.
 
 ## Tests
 
-TESTS_TEXT
+58 tests start the real server and go through sign-in, roles, approvals and limits. Many of them try to break the rules: stolen and reused keys, approving twice at the same moment, approving from another website, writing with the read-only login. A second check installs everything in Docker on an empty machine, restarts the database, restores a backup and blocks a person. Both run on [GitHub](https://github.com/Aarseniev/claude-business-connector/actions) after each change.
 
 ```bash
 pip install -r requirements.txt -r tests/requirements.txt

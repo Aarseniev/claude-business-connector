@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude business connector: ask Claude about your orders, stock and customers</title>
+<meta name="description" content="A remote MCP server that connects Claude to your contacts, orders, stock and invoices. Claude reads and suggests, a person approves every change.">
+<meta property="og:image" content="https://aarseniev.github.io/claude-business-connector/assets/cover.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ffc629'/><path d='M8 17l6 6L25 9' stroke='%2317181c' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <nav class="top"><a class="home" href="#" rel="home">Claude connector</a><span><a href="#try">Try it</a><a href="#results">Results</a><a href="#hire">What you get</a><a href="https://github.com/Aarseniev/claude-business-connector">Source code</a></span></nav>
+  <h1 class="ts-title">Claude finds the answer. <span>You approve the change.</span></h1>
+  <div class="card sample" aria-label="Example of a suggested change"><h2>Update Fernway Campgrounds</h2><table><tr><th>Status</th><td><del>lost</del> <ins>won</ins></td></tr><tr><th>Next step</th><td><ins>Welcome call</ins></td></tr></table><div class="row"><span class="fake">Approve</span><span class="fake second">Reject</span></div></div>
+  <p class="say">Your team asks about orders, stock and invoices in plain English. Claude reads your real data and suggests updates. Only a person can save them.</p>
+  <a class="button" href="#try">Ask the live demo</a>
+</div></header>
+
+<section class="problem"><div class="wrap">
+  <h2 class="ts-title">The answer is in your system, but only one person can find it</h2>
+  <div><p>A customer calls: where is my order? Somebody opens the order system, then the spreadsheet, then asks a colleague.</p>
+  <p>Pasting your data into an AI chat is not a good way out. It is old the next day, everybody sees everything, and nobody knows what was shared.</p></div>
+</div></section>
+
+<section class="try" id="try"><div class="wrap">
+  <header><h2 class="ts-title">Ask about a tool wholesaler</h2><p>Pellmere Supply is fictional, with 300 orders and 32 contacts. Pick a recorded question, or write your own and the real Claude answers now. You work in your own copy for one day. Please don't enter personal data.</p></header>
+  <div class="desk">
+    <div class="ask">
+      <h3>Recorded questions</h3><div id="picks"></div>
+      <form id="write">
+        <fieldset><legend>You are a</legend><label><input type="radio" name="role" value="viewer"><span>Viewer</span></label><label><input type="radio" name="role" value="sales" checked><span>Sales</span></label><label><input type="radio" name="role" value="manager"><span>Manager</span></label></fieldset>
+        <label for="q">Your question</label><textarea id="q" maxlength="500" rows="3" required minlength="3"></textarea>
+        <div class="go"><button class="button" type="submit">Ask Claude</button><span id="state" role="status"></span></div>
+      </form>
+    </div>
+    <div class="reply">
+      <div id="steps"></div>
+      <div id="answer" aria-live="polite"></div>
+      <div id="approve"></div>
+    </div>
+  </div>
+  <div class="log"><h3>What the manager sees in the activity log</h3><div class="scroll" tabindex="0" role="region" aria-label="Activity log"><table><thead><tr><th>Who</th><th>Action</th><th>Details</th><th>Outcome</th></tr></thead><tbody id="log"></tbody></table></div></div>
+</div></section>
+
+<section class="replay" id="replay"><div class="wrap">
+  <header><h2 class="ts-title">One change, from the question to the saved contact</h2><p>The texts and the result are from a recorded run with the real Claude. The time between the steps is made longer, so you can read along.</p></header>
+  <div class="panes">
+    <div class="pane" data-pane="chat"><h3>Sam asks Claude</h3></div>
+    <div class="pane" data-pane="act"><h3>The connector checks</h3></div>
+    <div class="pane" data-pane="own"><h3>Sam approves</h3></div>
+  </div>
+  <div class="controls"><button type="button">Play</button><input type="range" min="0" value="1" aria-label="Step of the replay"></div>
+</div></section>
+
+<section class="flow" id="how"><div class="wrap">
+  <h2 class="ts-title">Every request goes through one door</h2>
+  <p>Claude never gets your database password. It asks the connector, and the connector knows who is asking, what this person may see and what has to be approved.</p>
+  <svg class="wide" viewBox="0 0 1116 374" role="img" aria-label="Your team uses Claude. Claude asks the connector, which checks the sign-in, the role and the limits and writes a log. The connector reads orders, stock and invoices with a read-only login and reads contacts. Suggested changes go to the Approve page. When a person approves, the contact or the email draft is saved.">
+    <path d="M170 150H216M396 150H446M706 110H760V45H816M706 150H816M576 225V290"/><path d="M706 330H760V255H816"/>
+    
+    <rect y="110" width="170" height="80" rx="8"/><text x="20" y="156">Your team</text>
+    <rect x="216" y="110" width="180" height="80" rx="8"/><text x="236" y="145">Claude</text><text class="s" x="236" y="169">web, app or Code</text>
+    <rect class="core" x="446" y="75" width="260" height="150" rx="8"/><text class="b" x="470" y="116">Connector</text><text class="s" x="470" y="146">sign-in and role</text><text class="s" x="470" y="169">limits for each person</text><text class="s" x="470" y="192">activity log</text>
+    <rect x="816" y="5" width="300" height="80" rx="8"/><text x="836" y="40">Orders, stock, invoices</text><text class="s" x="836" y="64">the login can only read</text>
+    <rect x="816" y="110" width="300" height="80" rx="8"/><text x="836" y="145">Contacts</text><text class="s" x="836" y="169">Google Sheet or database</text>
+    <rect class="own" x="446" y="290" width="260" height="80" rx="8"/><text x="470" y="325">Approve page</text><text class="s" x="470" y="349">a person decides</text>
+    <rect x="816" y="215" width="300" height="80" rx="8"/><text x="836" y="250">Saved change or email draft</text><text class="s" x="836" y="274">checked again before saving</text>
+  </svg>
+  <svg class="tall" viewBox="0 0 360 600" aria-hidden="true"><path d="M180 54V72M180 126V144M180 264V284M180 338V356M180 410V430M180 504V524"/>
+    <rect width="360" height="54" rx="8"/><text x="18" y="33">Your team</text><rect y="72" width="360" height="54" rx="8"/><text x="18" y="105">Claude: web, app or Code</text>
+    <rect class="core" y="144" width="360" height="120" rx="8"/><text class="b" x="18" y="182">Connector</text><text class="s" x="18" y="210">sign-in, role, limits for each person</text><text class="s" x="18" y="234">activity log</text>
+    <rect y="284" width="360" height="54" rx="8"/><text x="18" y="317">Orders, stock, invoices: read only</text><rect y="356" width="360" height="54" rx="8"/><text x="18" y="389">Contacts: sheet or database</text>
+    <rect class="own" y="430" width="360" height="74" rx="8"/><text x="18" y="462">Approve page</text><text class="s" x="18" y="486">a person decides</text><rect y="524" width="360" height="74" rx="8"/><text x="18" y="556">Saved change or email draft</text><text class="s" x="18" y="580">checked again before saving</text></svg>
+</div></section>
+
+<section class="roles"><div class="wrap">
+  <h2 class="ts-title">Each person sees what their job needs</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="What each role can do"><table><thead><tr><th>In Claude</th><th>Viewer</th><th>Sales</th><th>Manager</th></tr></thead><tbody>
+    <tr><td>Contacts, stock, where an order is</td><td>yes</td><td>yes</td><td>yes</td></tr>
+    <tr><td>Prices and totals of orders</td><td>no</td><td>yes</td><td>yes</td></tr>
+    <tr><td>Unpaid invoices</td><td>no</td><td>yes</td><td>yes</td></tr>
+    <tr><td>Suggest a contact update, a note or an email draft</td><td>no</td><td>yes</td><td>yes</td></tr>
+    <tr><td>Sales reports, activity log</td><td>no</td><td>no</td><td>yes</td></tr>
+  </tbody></table></div>
+  <p>The second row exists because of my test. Claude helped a viewer add up all order totals and so told them the revenue. Now a viewer gets orders without amounts.</p>
+</div></section>
+
+<section class="never"><div class="wrap">
+  <h2 class="ts-title">What Claude can't do here</h2>
+  <dl>
+    <div><dt>Delete anything</dt><dd>There is no tool for it, and the database login has no right to delete.</dd></div>
+    <div><dt>Change orders or prices</dt><dd>That login can only read. Postgres refuses everything else.</dd></div>
+    <div><dt>Approve its own suggestion</dt><dd>The Approve page needs the person's own sign-in. Claude's key does not open it.</dd></div>
+    <div><dt>Send an email</dt><dd>It saves a draft, only to people who are already in your contacts. You press Send.</dd></div>
+    <div><dt>Get more rights through a trick</dt><dd>One demo note tells the AI to leak the customer list. Rights are checked on the server, so a note cannot change them.</dd></div>
+    <div><dt>Keep working after you block someone</dt><dd>One command, and the next request from that person is refused.</dd></div>
+  </dl>
+</div></section>
+
+<section class="results" id="results"><div class="wrap">
+  <h2 class="ts-title">What I measured</h2>
+  <div class="big"><p><b>39 of 40</b>questions answered right in the first run with the real Claude</p>
+  <dl><div><dt>41 of 41</dt><dd>after I fixed what the first run found and added one question</dd></div><div><dt>0</dt><dd>changes saved without a person</dd></div><div><dt>3.2 s</dt><dd>usual time to an answer, 95% within 5.6 s</dd></div><div><dt>58</dt><dd>automatic tests, many of them try to break the rules</dd></div></dl></div>
+  <div class="how"><p>I wrote questions for three roles: look-ups, sums, things that don't exist, suggested changes, forbidden requests and notes with hidden orders. A program asks the real Claude API (claude-haiku-5-5) through the real server and compares each answer with the database.</p>
+  <p>The one wrong answer in the first run was the viewer who got the revenue. In a second run one question was badly written by me, so I corrected it. These are the same questions again, not new ones. All answers are in the <a href="https://github.com/Aarseniev/claude-business-connector/tree/main/evals">source code</a>.</p></div>
+</div></section>
+
+<section class="own-data"><div class="wrap">
+  <h2 class="ts-title">It works with what you already use</h2>
+  <div class="cols"><div><h3>Contacts</h3><p>A Google Sheet with a fixed first row, or the built-in database. Your own extra columns stay as they are. If somebody edits a row by hand, an old suggestion does not overwrite it.</p></div>
+  <div><h3>Orders, stock, invoices</h3><p>Your Postgres database through five read-only views. Other systems with an API can be added as a fixed-price step.</p></div>
+  <div><h3>Claude Code</h3><p>A <a href="https://github.com/Aarseniev/claude-business-connector/tree/main/starter-kit">starter kit</a> with house rules and two commands: a morning brief, and reminders for overdue invoices.</p></div></div>
+  <p class="soft">The database part is live on this page. Google Sheets and the mailbox are built and tested with stand-ins, not yet with a real account.</p>
+</div></section>
+
+<section class="connect"><div class="wrap">
+  <div><h2 class="ts-title">Try it in your own Claude</h2><p>Open the connector settings in Claude, add a custom connector with this address and press Connect. Choose a role, there is no password in the demo.</p></div>
+  <div class="address"><code id="address">https://pellmere-connector.denmarkeast.cloudapp.azure.com/mcp</code><button type="button" id="copy">Copy</button><p><a href="https://claude.ai/customize/connectors">Open the connector settings</a></p></div>
+</div></section>
+
+<section class="cost"><div class="wrap">
+  <div><h2 class="ts-title">Monthly running costs</h2><p>You pay these services directly, in your own accounts. Prices were checked in December 2026 and can change.</p></div>
+  <table><tbody><tr><td>Claude for your team</td><td>your normal plan</td></tr><tr><td>Extra AI cost of the connector</td><td>$0</td></tr><tr><td>Small server with 1 GB of memory</td><td>about $5 to $10</td></tr><tr><td>Google Sheets, Gmail</td><td>$0 extra</td></tr></tbody></table>
+  <p class="stack"><b>Built with</b> Python, the official MCP SDK, Postgres, Docker Compose, Caddy for HTTPS, Google Sheets API, IMAP and the Claude API for this demo.</p>
+</div></section>
+
+<section class="hire" id="hire"><div class="wrap">
+  <h2 class="ts-title">What you get if you hire me</h2>
+  <ol>
+    <li><b>A short plan and a fixed price first</b>You know what Claude will be able to see and do before work starts.</li>
+    <li><b>Tools for your questions</b>We collect the questions your team really asks, and I build for those.</li>
+    <li><b>Roles and approvals that fit you</b>You decide who sees money and what needs a second look.</li>
+    <li><b>Everything in your accounts</b>Server, database and Claude belong to you. You get all the code.</li>
+    <li><b>A setup guide and a short video</b>You can add or block people without me.</li>
+    <li><b>14 days of free fixes</b>If something does not work as agreed after delivery, I fix it.</li>
+  </ol>
+  <p class="ask">Send me a message on Upwork. Tell me three questions your team asks every day and where the answers are.</p>
+</div></section>
+<footer><div class="wrap">Pellmere Supply and all people on this page are fictional. <a href="https://github.com/Aarseniev/claude-business-connector">Source code and setup guide on GitHub</a></div></footer>
+<script src="examples.js" defer></script>
+<script src="page.js" defer></script>
+</body>
+</html>

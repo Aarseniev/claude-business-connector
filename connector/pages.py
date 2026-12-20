@@ -33,20 +33,20 @@ STATUS_TEXT = {
 LABELS = {"next_step": "Next step", "next_date": "Next date"}
 
 STYLE = """
-:root{color-scheme:light;--ink:#17202b;--soft:#55606e;--line:#d3d9e0;--blue:#1f4fd8}*{box-sizing:border-box}
-body{margin:0;background:#eef1f4;color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+:root{color-scheme:light;--ink:#17202b;--soft:#55606e;--line:#d3d9e0;--act:#17181c}*{box-sizing:border-box}
+body{margin:0;background:#eceef0;color:var(--ink);font:17px/1.5 system-ui,sans-serif}
 main{max-width:640px;margin:0 auto;padding:32px 20px 64px}main.wide{max-width:960px}
-header{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px}
+main{border-top:8px solid #ffc629}header{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px}
 h1{font-size:30px;line-height:1.2;margin:0 0 12px}h2{font-size:20px;margin:36px 0 12px}
 section.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px}label{display:block;margin:16px 0 4px;font-weight:600}
 input[type=email],input[type=password]{width:100%;font:inherit;padding:10px 12px;border:1px solid #7b8694;border-radius:8px}
 label.pick{display:flex;gap:12px;font-weight:400;border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0}
 label.pick input{margin-top:6px}label.pick b{display:block}
-button{font:inherit;font-weight:600;padding:11px 20px;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+button{font:inherit;font-weight:600;padding:11px 20px;border-radius:8px;border:1px solid var(--act);background:var(--act);color:#fff;cursor:pointer}
 button.second{background:#fff;color:var(--ink);border-color:#7b8694}
-button.link{border:0;background:none;color:var(--blue);padding:0;font-weight:400;text-decoration:underline}
+button.link{border:0;background:none;color:var(--act);padding:0;font-weight:400;text-decoration:underline}
 :focus-visible{outline:3px solid #f0a818;outline-offset:2px}
-.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.soft{color:var(--soft)}a{color:var(--blue)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.soft{color:var(--soft)}a{color:var(--act)}
 .error{background:#fdecea;border:1px solid #c0392b;border-radius:8px;padding:12px}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 th{color:var(--soft);font-weight:600}del{color:#a3362a}ins{color:#14663f;text-decoration:none;font-weight:600}
@@ -242,7 +242,8 @@ async def logout(request: Request) -> Response:
 
 def difference(c: dict[str, Any]) -> str:
     lines = ""
-    for k, v in c["after"].items():
+    order = ["to", "subject", "body"]  # the database does not keep the order of the fields
+    for k, v in sorted(c["after"].items(), key=lambda x: order.index(x[0]) if x[0] in order else 9):
         old = f"<del>{escape(str(c['before'].get(k) or 'empty'))}</del><br>" if k in c["before"] else ""
         lines += f"<tr><th>{LABELS.get(k, k.capitalize())}</th><td>{old}<ins><pre>{escape(str(v) or 'empty')}</pre></ins></td></tr>"
     return f"<table>{lines}</table>"
